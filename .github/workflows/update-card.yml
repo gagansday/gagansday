@@ -1,4 +1,4 @@
-name: Update README
+name: Update profile card
 
 on:
   schedule:
@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 
-concurrency: update-readme
+concurrency: update-card
 
 jobs:
   update:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: python scripts/update_readme.py
+      - run: python scripts/update_card.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Commit changes
@@ -27,5 +27,5 @@ jobs:
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update README"
+          git commit -am "Update profile card"
           git push

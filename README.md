@@ -1,3 +1,16 @@
+<p align="center">
+  <a href="https://gohighkite.com/?utm_source=github&utm_medium=gagan-profile&utm_campaign=readme"><b>Try HighKite free</b></a> ·
+  <a href="https://gohighkite.com/pricing?utm_source=github&utm_medium=gagan-profile&utm_campaign=readme">Pricing</a> ·
+  <a href="https://gohighkite.com/docs?utm_source=github&utm_medium=gagan-profile&utm_campaign=readme">Docs</a> ·
+  <a href="https://gohighkite.com/blog?utm_source=github&utm_medium=gagan-profile&utm_campaign=readme">Blog</a> ·
+  <a href="https://boldally.com/?utm_source=github&utm_medium=gagan-profile&utm_campaign=readme">Boldally</a>
+  <br>
+  <a href="mailto:gagan@boldally.com">Email</a> ·
+  <a href="https://linkedin.com/in/gagansday">LinkedIn</a> ·
+  <a href="https://x.com/gagansday">X</a> ·
+  <a href="https://www.instagram.com/itsgagan.me/">Instagram</a>
+</p>
+
 <a href="https://gohighkite.com/?utm_source=github&utm_medium=gagan-profile&utm_campaign=readme">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/card-dark.svg">
@@ -5,24 +18,4 @@
   </picture>
 </a>
 
-### Now building: HighKite
-
-[**HighKite**](https://gohighkite.com/?utm_source=github&utm_medium=gagan-profile&utm_campaign=readme) helps Indian businesses sell and support on WhatsApp: bulk campaigns, one inbox for the whole team, and AI that replies when nobody's at the desk. You can even run it from ChatGPT or Claude.
-
-**[Try it free for 14 days →](https://gohighkite.com/?utm_source=github&utm_medium=gagan-profile&utm_campaign=readme)**
-
-From the blog:
-
-<!-- posts:start -->
-- `2026-12-13` [WhatsApp Business app vs WhatsApp Business API](https://gohighkite.com/blog/whatsapp-business-app-vs-api?utm_source=github&utm_medium=gagan-profile&utm_campaign=readme)
-<!-- posts:end -->
-
-### Things I believe
-
-- Most software problems start with poor decisions made early.
-- Simple systems usually win.
-- Shipping matters, but maintainability matters too.
-- Most features are easy. Good architecture is hard.
-- Real users don't care how clever the code is.
-
-[Email](mailto:gagan@boldally.com) · [LinkedIn](https://linkedin.com/in/gagansday) · [X](https://x.com/gagansday) · [Instagram](https://www.instagram.com/itsgagan.me/) · [boldally.com](https://boldally.com/?utm_source=github&utm_medium=gagan-profile&utm_campaign=readme)
+Simple systems usually win. Good architecture is hard. Real users don't care how clever the code is.

@@ -1,23 +1,16 @@
-"""Refresh README.md and draw the profile card. Standard library only."""
+"""Draw the profile card shown in README.md. Standard library only."""
 
 import json
 import os
-import re
 import urllib.request
-import xml.etree.ElementTree as ET
 from datetime import date
-from email.utils import parsedate_to_datetime
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-README = ROOT / "README.md"
 ASSETS = ROOT / "assets"
 PORTRAIT = json.loads((ROOT / "scripts" / "portrait.json").read_text())
 USER = "gagansday"
-SITE = "https://gohighkite.com/"
-UTM = "utm_source=github&utm_medium=gagan-profile&utm_campaign=readme"
-MAX_POSTS = 3
 
 QUERY = """query($login: String!) {
   user(login: $login) {
@@ -37,23 +30,6 @@ def fetch(url, data=None, headers=None):
     )
     with urllib.request.urlopen(request, timeout=30) as response:
         return response.read()
-
-
-def posts():
-    items = []
-    for item in ET.fromstring(fetch(SITE + "rss.xml")).iter("item"):
-        title = " ".join((item.findtext("title") or "").split())
-        link = (item.findtext("link") or "").strip()
-        published = item.findtext("pubDate")
-        if title and published and re.fullmatch(re.escape(SITE) + r"[\w/.-]+", link):
-            items.append((parsedate_to_datetime(published).date(), title, link))
-    if not items:
-        raise RuntimeError("No posts found in the feed")
-    items.sort(reverse=True)
-    return "\n".join(
-        f"- `{day}` [{re.sub(r'([\\`*_<>\[\]])', r'\\\1', title)}]({link}?{UTM})"
-        for day, title, link in items[:MAX_POSTS]
-    )
 
 
 def contributions():
@@ -175,25 +151,9 @@ text{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",
 '''
 
 
-def replace(text, name, content):
-    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
-    text, count = re.subn(
-        re.escape(start) + r".*?" + re.escape(end),
-        lambda _: f"{start}\n{content}\n{end}",
-        text,
-        flags=re.S,
-    )
-    if count != 1:
-        raise RuntimeError(f"Expected one {name} section, found {count}")
-    return text
-
-
 if __name__ == "__main__":
     total, weeks = contributions()
-    readme = README.read_text(encoding="utf-8")
-    readme = replace(readme, "posts", posts())
     rows = details(total, weeks)
     ASSETS.mkdir(exist_ok=True)
     for theme in THEMES:
         (ASSETS / f"card-{theme}.svg").write_text(card(rows, theme), encoding="utf-8")
-    README.write_text(readme, encoding="utf-8")
